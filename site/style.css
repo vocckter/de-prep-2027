@@ -1,0 +1,248 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #f4f5f6;
+  --bg-card: #d9d9d9;
+  --bg-footer: #3b3535;
+  --accent-cta: #6bf8ff;
+  --text-main: #141414;
+  --text-muted: #4a4a4a;
+  --text-light: #ffffff;
+  --border-active: #3b82f6;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Шапка */
+.site-header {
+  background-color: var(--bg-page);
+  border-bottom: 1px solid #eeeeee;
+  padding: 16px 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  font-size: 16px;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-link {
+  font-size: 14px;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  text-decoration: underline;
+}
+
+/* Главный экран */
+.hero {
+  padding: 44px 0 36px;
+}
+
+.hero-title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.hero-subtitle {
+  max-width: 640px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.btn-cta {
+  display: inline-block;
+  background-color: var(--accent-cta);
+  color: var(--text-main);
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.btn-cta:hover {
+  filter: brightness(0.96);
+}
+
+/* Преимущества */
+.benefits {
+  padding: 12px 0 44px;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+}
+
+.benefit-card {
+  background-color: var(--bg-card);
+  min-height: 240px;
+  padding: 28px 24px;
+}
+
+.benefit-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.benefit-text {
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* Отзывы */
+.reviews {
+  background-color: var(--bg-surface);
+  padding: 28px 0 40px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.review-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.review-arrow {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--text-main);
+  padding: 6px 10px;
+}
+
+.review-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-active);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 760px;
+  padding: 20px 28px;
+  text-align: center;
+}
+
+.review-author {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.review-quote {
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* Подвал */
+.site-footer {
+  background-color: var(--bg-footer);
+  color: var(--text-light);
+  padding: 36px 0;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.footer-heading {
+  font-size: 24px;
+  font-style: italic;
+}
+
+.footer-contacts p {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.footer-contacts p:last-child {
+  margin-bottom: 0;
+}
+
+/* Адаптив */
+@media (max-width: 900px) {
+  .benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .benefit-card {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .review-box {
+    gap: 10px;
+  }
+
+  .review-card {
+    padding: 16px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-heading {
+    font-size: 20px;
+  }
+
+  .footer-contacts p {
+    font-size: 16px;
+  }
+}
