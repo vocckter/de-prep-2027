@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Языковой портал — Курсы</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Языковой портал</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="courses.html" class="nav-link active">Курсы</a>
+        <a href="signup.html" class="nav-link">Записаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="courses" aria-label="Каталог курсов">
+      <div class="container">
+        <div class="courses-grid">
+          <article class="course-card course-card--en" data-course="Английский язык" data-base-price="6900">
+            <h2 class="course-title">Английский язык <span class="course-price">(от 6 900 ₽ / мес)</span></h2>
+            <p class="course-desc">
+              Разговорная практика и грамматика для учёбы, путешествий и работы: от базового уровня до уверенного общения в малых группах или индивидуально.
+            </p>
+          </article>
+
+          <article class="course-card course-card--de" data-course="Немецкий язык" data-base-price="6500">
+            <h2 class="course-title">Немецкий язык <span class="course-price">(от 6 500 ₽ / мес)</span></h2>
+            <p class="course-desc">
+              Структурированное обучение с нуля и для продолжения: чёткая фонетика, живая лексика и подготовка к поездкам, стажировкам и экзаменам.
+            </p>
+          </article>
+
+          <article class="course-card course-card--es" data-course="Испанский язык" data-base-price="7200">
+            <h2 class="course-title">Испанский язык <span class="course-price">(от 7 200 ₽ / мес)</span></h2>
+            <p class="course-desc">
+              Динамичный разговорный курс с первых занятий: понятное произношение, актуальные выражения и быстрый выход в живую речь.
+            </p>
+          </article>
+
+          <article class="course-card course-card--fr" data-course="Французский язык" data-base-price="7200">
+            <h2 class="course-title">Французский язык <span class="course-price">(от 7 200 ₽ / мес)</span></h2>
+            <p class="course-desc">
+              Постановка произношения, базовая и разговорная грамматика, лексика для жизни, путешествий и международных программ в комфортном темпе.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="calculator" aria-label="Калькулятор стоимости">
+      <div class="container">
+        <div class="calc-panel">
+          <div class="calc-group">
+            <div class="calc-label">Продолжительность занятия <em>(в минутах)</em></div>
+            <div class="duration-options" role="group" aria-label="Продолжительность занятия">
+              <button type="button" class="duration-btn" data-duration="45">45</button>
+              <button type="button" class="duration-btn is-active" data-duration="60">60</button>
+              <button type="button" class="duration-btn" data-duration="90">90</button>
+            </div>
+
+            <div class="calc-label calc-label--spaced">Количество занятий</div>
+            <div class="count-control">
+              <button type="button" class="count-btn count-btn--minus" id="decreaseLessons" aria-label="Уменьшить количество занятий">−</button>
+              <span class="count-value" id="lessonsCount">8</span>
+              <button type="button" class="count-btn count-btn--plus" id="increaseLessons" aria-label="Увеличить количество занятий">+</button>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <div class="calc-label calc-label--center">Тарифы обучения</div>
+            <div class="tariff-list" role="group" aria-label="Тарифы обучения">
+              <button type="button" class="tariff-btn tariff-btn--economy is-active" data-tariff="economy">
+                <strong>Выгодный</strong> — дешевле, без отмен и переносов
+              </button>
+              <button type="button" class="tariff-btn tariff-btn--comfort" data-tariff="comfort">
+                <strong>Комфортный</strong> — дороже, можно отменять
+              </button>
+              <button type="button" class="tariff-btn tariff-btn--intensive" data-tariff="intensive">
+                <strong>Усиленный</strong> — избранные преподаватели + методист
+              </button>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <div class="calc-total">
+              Итоговая стоимость= <span id="totalPrice">15 200</span> р.
+            </div>
+            <a href="signup.html" class="btn-calc-signup">Записаться</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-heading">Контактная информация</div>
+      <div class="footer-contacts">
+        <p>+7 900 XXX XX XX</p>
+        <p>email@gmail.com</p>
+        <p>ул. Грязнулькина, 12</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

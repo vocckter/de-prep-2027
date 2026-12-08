@@ -246,3 +246,319 @@ body {
     font-size: 16px;
   }
 }
+/* Анимации появления и плавные переходы */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero,
+.benefits,
+.reviews,
+.courses,
+.calculator {
+  animation: fadeUp 0.35s ease-out both;
+}
+
+.nav-link,
+.btn-cta,
+.benefit-card,
+.review-arrow,
+.course-card,
+.duration-btn,
+.count-btn,
+.tariff-btn,
+.btn-calc-signup {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.benefit-card:hover,
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+.btn-cta:active,
+.duration-btn:active,
+.count-btn:active,
+.tariff-btn:active,
+.btn-calc-signup:active {
+  transform: scale(0.98);
+}
+
+/* Страница «Курсы» */
+.courses {
+  padding: 36px 0 28px;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 48px;
+}
+
+.course-card {
+  border-radius: 22px;
+  padding: 28px 30px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.course-card--en {
+  background-color: #bfe66c;
+  color: #141414;
+}
+
+.course-card--de {
+  background-color: #8f3b3b;
+  color: #ffffff;
+}
+
+.course-card--es {
+  background-color: #ddb429;
+  color: #141414;
+}
+
+.course-card--fr {
+  background-color: #2f65bd;
+  color: #ffffff;
+}
+
+.course-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.course-price {
+  font-weight: 400;
+}
+
+.course-desc {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Калькулятор стоимости */
+.calculator {
+  background-color: var(--bg-surface);
+  padding: 26px 0 34px;
+}
+
+.calc-panel {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.calc-label {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.calc-label em {
+  font-weight: 400;
+}
+
+.calc-label--spaced {
+  margin-top: 20px;
+}
+
+.calc-label--center {
+  text-align: center;
+}
+
+.duration-options {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.duration-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  background-color: #d9d9d9;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.duration-btn:hover {
+  background-color: #c7c7c7;
+}
+
+.duration-btn.is-active {
+  background-color: var(--accent-cta);
+  box-shadow: 0 0 0 2px rgba(20, 20, 20, 0.12);
+}
+
+.count-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  background-color: #d9d9d9;
+  border-radius: 14px;
+  padding: 8px 14px;
+  min-width: 148px;
+}
+
+.count-value {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.count-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.count-btn--minus {
+  background-color: #e5484d;
+}
+
+.count-btn--plus {
+  background-color: #65a30d;
+}
+
+.count-btn:hover {
+  filter: brightness(0.92);
+}
+
+.tariff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tariff-btn {
+  border: 2px solid transparent;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.tariff-btn--economy {
+  background-color: #fff6f6;
+}
+
+.tariff-btn--comfort {
+  background-color: #ffe4de;
+}
+
+.tariff-btn--intensive {
+  background-color: #ffd5cf;
+}
+
+.tariff-btn:hover {
+  filter: brightness(0.97);
+}
+
+.tariff-btn.is-active {
+  border-color: var(--text-main);
+}
+
+.calc-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.calc-total {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.btn-calc-signup {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #d9d9d9;
+  color: var(--text-main);
+  font-size: 15px;
+  padding: 10px 36px;
+  border-radius: 999px;
+}
+
+.btn-calc-signup:hover {
+  background-color: var(--accent-cta);
+}
+
+/* Адаптив для страницы «Курсы» и калькулятора */
+@media (max-width: 960px) {
+  .courses-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .course-card {
+    min-height: auto;
+  }
+
+  .calc-panel {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .calc-label--center {
+    text-align: left;
+  }
+
+  .calc-summary {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .courses {
+    padding: 24px 0 20px;
+  }
+
+  .course-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .calc-total {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
