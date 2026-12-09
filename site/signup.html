@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Языковой портал — Запись на курс</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Языковой портал</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="courses.html" class="nav-link">Курсы</a>
+        <a href="signup.html" class="nav-link active">Записаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="signup-section" aria-label="Форма записи на курс">
+      <div class="container">
+       <form id="signupForm" class="signup-form">
+          <div class="signup-field">
+            <label for="fio" class="signup-label">ФИО</label>
+            <input
+              type="text"
+              id="fio"
+              name="fio"
+              class="signup-input"
+              placeholder="Иванов Иван Иванович"
+              minlength="5"
+              maxlength="100"
+              pattern="[А-ЯЁа-яёA-Za-z\s\-]{5,100}"
+              title="Введите ФИО (только буквы, пробелы и дефис, от 5 символов)"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="signup-field">
+            <label for="email" class="signup-label">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="signup-input"
+              placeholder="example@mail.ru"
+              maxlength="120"
+              pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}"
+              title="Введите корректный адрес электронной почты, например example@mail.ru"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="signup-field">
+            <label for="phone" class="signup-label">Номер телефона</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              class="signup-input"
+              placeholder="+7 900 123-45-67"
+              inputmode="tel"
+              minlength="10"
+              maxlength="20"
+              pattern="\+?[0-9\s\(\)\-]{10,20}"
+              title="Введите номер телефона (от 10 символов: цифры, пробелы, +, -, скобки)"
+              autocomplete="tel"
+              required
+            />
+          </div>
+
+          <div class="signup-field">
+            <label for="course" class="signup-label">Курс языка</label>
+            <div class="signup-select-wrap">
+              <select id="course" name="course" class="signup-select" required>
+                <option value="Английский язык">Английский язык</option>
+                <option value="Немецкий язык">Немецкий язык</option>
+                <option value="Испанский язык">Испанский язык</option>
+                <option value="Французский язык">Французский язык</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="signup-summary" id="signupSummary" hidden></div>
+
+          <div id="formAlert" class="signup-alert" role="status" aria-live="polite" hidden></div>
+
+          <div class="signup-bottom">
+            <div class="consent-box">
+              <div class="consent-title">Согласен на обработку персональных данных</div>
+              <label class="consent-toggle" for="consent">
+                <input type="checkbox" id="consent" name="consent" class="consent-checkbox" />
+                <span class="consent-badge">Согласие</span>
+              </label>
+            </div>
+
+            <button type="submit" class="signup-submit">Записаться</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-heading">Контактная информация</div>
+      <div class="footer-contacts">
+        <p>+7 900 XXX XX XX</p>
+        <p>email@gmail.com</p>
+        <p>ул. Грязнулькина, 12</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
