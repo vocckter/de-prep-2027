@@ -562,3 +562,198 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+/* Подсветка выбранной карточки курса и страницы «Записаться» */
+.course-card {
+  cursor: pointer;
+}
+
+.course-card.is-selected {
+  outline: 3px solid var(--text-main);
+  outline-offset: 2px;
+}
+
+.signup-section {
+  padding: 44px 0 56px;
+  animation: fadeUp 0.35s ease-out both;
+}
+
+.signup-form {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.signup-field {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background-color: #d9d9d9;
+  border-radius: 999px;
+  padding: 12px 28px;
+}
+
+.signup-label {
+  min-width: 170px;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.signup-input,
+.signup-select {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid var(--text-main);
+  background: transparent;
+  font-size: 16px;
+  color: var(--text-main);
+  padding: 4px 8px;
+  outline: none;
+}
+
+.signup-select-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.signup-select {
+  max-width: 300px;
+  background-color: #5c5757;
+  color: #ffffff;
+  font-style: italic;
+  border-bottom: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.signup-summary {
+  background-color: var(--bg-surface);
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+.signup-alert {
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.signup-alert--error {
+  background-color: #c94a4a;
+  color: #ffffff;
+}
+
+.signup-alert--success {
+  background-color: #76c81d;
+  color: #141414;
+}
+
+.signup-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.consent-box {
+  background-color: var(--bg-surface);
+  padding: 16px 36px;
+  text-align: center;
+  flex: 1;
+  max-width: 440px;
+}
+
+.consent-title {
+  font-size: 16px;
+  font-style: italic;
+  margin-bottom: 14px;
+}
+
+.consent-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #d8de8f;
+  padding: 8px 22px;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.consent-toggle:hover {
+  filter: brightness(0.97);
+}
+
+.consent-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #5f4bb6;
+}
+
+.consent-badge {
+  font-size: 17px;
+  font-style: italic;
+  color: var(--text-main);
+}
+
+.signup-submit {
+  border: none;
+  border-radius: 999px;
+  background-color: #d9d9d9;
+  color: var(--text-main);
+  font-size: 18px;
+  font-style: italic;
+  padding: 14px 44px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.signup-submit:hover {
+  background-color: var(--accent-cta);
+}
+
+.signup-submit:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 768px) {
+  .signup-field {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    border-radius: 20px;
+    padding: 16px 20px;
+  }
+
+  .signup-label {
+    min-width: auto;
+    font-size: 17px;
+  }
+
+  .signup-select {
+    max-width: 100%;
+  }
+
+  .signup-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .consent-box {
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  .signup-submit {
+    width: 100%;
+  }
+}
