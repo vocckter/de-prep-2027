@@ -757,3 +757,30 @@ body {
     width: 100%;
   }
 }
+.field-error {
+  min-height: 18px;
+  padding-left: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #dc2626;
+}
+
+.signup-group.is-invalid .field-error {
+  color: #b91c1c;
+}
+
+.signup-group.is-invalid .signup-field {
+  outline: 2px solid #dc2626;
+  background-color: #fef2f2;
+}
+
+.signup-group.is-invalid .consent-box {
+  outline: 2px solid #dc2626;
+  background-color: #fef2f2;
+}
+
+.signup-alert--error {
+  background-color: #fef2f2;
+  border: 1.5px solid #dc2626;
+  color: #b91c1c;
+}

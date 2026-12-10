@@ -22,68 +22,73 @@
   <main>
     <section class="signup-section" aria-label="Форма записи на курс">
       <div class="container">
-       <form id="signupForm" class="signup-form">
-          <div class="signup-field">
-            <label for="fio" class="signup-label">ФИО</label>
-            <input
-              type="text"
-              id="fio"
-              name="fio"
-              class="signup-input"
-              placeholder="Иванов Иван Иванович"
-              minlength="5"
-              maxlength="100"
-              pattern="[А-ЯЁа-яёA-Za-z\s\-]{5,100}"
-              title="Введите ФИО (только буквы, пробелы и дефис, от 5 символов)"
-              autocomplete="name"
-              required
-            />
-          </div>
-
-          <div class="signup-field">
-            <label for="email" class="signup-label">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              class="signup-input"
-              placeholder="example@mail.ru"
-              maxlength="120"
-              pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}"
-              title="Введите корректный адрес электронной почты, например example@mail.ru"
-              autocomplete="email"
-              required
-            />
-          </div>
-
-          <div class="signup-field">
-            <label for="phone" class="signup-label">Номер телефона</label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              class="signup-input"
-              placeholder="+7 900 123-45-67"
-              inputmode="tel"
-              minlength="10"
-              maxlength="20"
-              pattern="\+?[0-9\s\(\)\-]{10,20}"
-              title="Введите номер телефона (от 10 символов: цифры, пробелы, +, -, скобки)"
-              autocomplete="tel"
-              required
-            />
-          </div>
-
-          <div class="signup-field">
-            <label for="course" class="signup-label">Курс языка</label>
-            <div class="signup-select-wrap">
-              <select id="course" name="course" class="signup-select" required>
-                <option value="Английский язык">Английский язык</option>
-                <option value="Немецкий язык">Немецкий язык</option>
-                <option value="Испанский язык">Испанский язык</option>
-                <option value="Французский язык">Французский язык</option>
-              </select>
+        <form id="signupForm" class="signup-form" novalidate>
+          <div class="signup-group" data-field="fio">
+            <div class="signup-field">
+              <label for="fio" class="signup-label">ФИО *</label>
+              <input
+                type="text"
+                id="fio"
+                name="fio"
+                class="signup-input"
+                placeholder="Иванов Иван Иванович"
+                maxlength="100"
+                autocomplete="name"
+                required
+              />
             </div>
+            <p class="field-error" id="fioError" role="alert"></p>
+          </div>
+
+          <div class="signup-group" data-field="phone">
+            <div class="signup-field">
+              <label for="phone" class="signup-label">Номер телефона *</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="signup-input"
+                placeholder="+7(900)-123-45-67"
+                inputmode="tel"
+                maxlength="17"
+                autocomplete="tel"
+                required
+              />
+            </div>
+            <p class="field-error" id="phoneError" role="alert"></p>
+          </div>
+
+          <div class="signup-group" data-field="email">
+            <div class="signup-field">
+              <label for="email" class="signup-label">Email *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="signup-input"
+                placeholder="example@mail.ru"
+                maxlength="120"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <p class="field-error" id="emailError" role="alert"></p>
+          </div>
+
+          <div class="signup-group" data-field="course">
+            <div class="signup-field">
+              <label for="course" class="signup-label">Курс языка *</label>
+              <div class="signup-select-wrap">
+                <select id="course" name="course" class="signup-select" required>
+                  <option value="">Выберите курс</option>
+                  <option value="Английский язык">Английский язык</option>
+                  <option value="Немецкий язык">Немецкий язык</option>
+                  <option value="Испанский язык">Испанский язык</option>
+                  <option value="Французский язык">Французский язык</option>
+                </select>
+              </div>
+            </div>
+            <p class="field-error" id="courseError" role="alert"></p>
           </div>
 
           <div class="signup-summary" id="signupSummary" hidden></div>
@@ -91,12 +96,15 @@
           <div id="formAlert" class="signup-alert" role="status" aria-live="polite" hidden></div>
 
           <div class="signup-bottom">
-            <div class="consent-box">
-              <div class="consent-title">Согласен на обработку персональных данных</div>
-              <label class="consent-toggle" for="consent">
-                <input type="checkbox" id="consent" name="consent" class="consent-checkbox" />
-                <span class="consent-badge">Согласие</span>
-              </label>
+            <div class="signup-group signup-group--consent" data-field="consent">
+              <div class="consent-box">
+                <div class="consent-title">Согласен на обработку персональных данных *</div>
+                <label class="consent-toggle" for="consent">
+                  <input type="checkbox" id="consent" name="consent" class="consent-checkbox" required />
+                  <span class="consent-badge">Согласие</span>
+                </label>
+              </div>
+              <p class="field-error" id="consentError" role="alert"></p>
             </div>
 
             <button type="submit" class="signup-submit">Записаться</button>

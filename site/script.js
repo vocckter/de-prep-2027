@@ -1,6 +1,45 @@
+const RE_FIO = /^[А-ЯЁа-яё ]+$/;
+const RE_PHONE = /^\+7\(\d{3}\)-\d{3}-\d{2}-\d{2}$/;
+const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function formatPhoneBySpec(rawValue) {
+  let digits = String(rawValue || "").replace(/\D/g, "");
+  if (!digits) {
+    return "";
+  }
+
+  if (digits[0] === "8") {
+    digits = "7" + digits.slice(1);
+  } else if (digits[0] !== "7") {
+    digits = "7" + digits;
+  }
+
+  digits = digits.slice(0, 11);
+
+  let result = "+7";
+  if (digits.length > 1) {
+    result += "(" + digits.slice(1, 4);
+  }
+  if (digits.length >= 4) {
+    result += ")";
+  }
+  if (digits.length > 4) {
+    result += "-" + digits.slice(4, 7);
+  }
+  if (digits.length > 7) {
+    result += "-" + digits.slice(7, 9);
+  }
+  if (digits.length > 9) {
+    result += "-" + digits.slice(9, 11);
+  }
+
+  return result;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initReviewsSlider();
   initCalculator();
+  initPhoneMask();
   initSignupForm();
 });
 
@@ -105,16 +144,12 @@ function initCalculator() {
     return;
   }
 
-  // Базовая цена одного занятия (₽) по длительности:
-  // 45 мин -> 1100 ₽, 60 мин -> 1400 ₽, 90 мин -> 1900 ₽
   const basePriceByDuration = {
     45: 1100,
     60: 1400,
     90: 1900
   };
 
-  // Коэффициенты тарифов:
-  // Выгодный -> 1.0, Комфортный -> 1.35, Усиленный -> 1.8
   const tariffFactors = {
     economy: 1,
     comfort: 1.35,
@@ -161,9 +196,7 @@ function initCalculator() {
 
     try {
       localStorage.setItem("portalSelection", JSON.stringify(payload));
-    } catch (_) {
-      // Игнорируем недоступность localStorage
-    }
+    } catch (_) {}
 
     if (signupLink) {
       const params = new URLSearchParams({
@@ -245,6 +278,61 @@ function initCalculator() {
   renderCalculator();
 }
 
+function initPhoneMask() {
+  const phoneInput = document.getElementById("phone") || document.querySelector('input[type="tel"]');
+  if (!phoneInput) {
+    return;
+  }
+
+  function applyMask(event) {
+    const input = event.target;
+    const raw = input.value;
+
+    if (event.inputType === "deleteContentBackward") {
+      const digitsOnly = raw.replace(/\D/g, "");
+      if (digitsOnly.length <= 1) {
+        input.value = "";
+        return;
+      }
+    }
+
+    input.value = formatPhoneBySpec(raw);
+  }
+
+  phoneInput.addEventListener("input", applyMask);
+
+  phoneInput.addEventListener("keydown", (event) => {
+    if (event.key !== "Backspace") {
+      return;
+    }
+
+    const pos = phoneInput.selectionStart ?? phoneInput.value.length;
+    const end = phoneInput.selectionEnd ?? pos;
+    if (pos !== end || pos === 0) {
+      return;
+    }
+
+    const charBefore = phoneInput.value[pos - 1];
+    if (charBefore === ")" || charBefore === "-") {
+      event.preventDefault();
+      const digits = phoneInput.value.replace(/\D/g, "");
+      phoneInput.value = digits.length > 2 ? formatPhoneBySpec(digits.slice(0, -1)) : "";
+    }
+  });
+
+  phoneInput.addEventListener("focus", () => {
+    if (!phoneInput.value.trim()) {
+      phoneInput.value = "+7(";
+    }
+  });
+
+  phoneInput.addEventListener("blur", () => {
+    if (phoneInput.value === "+7(" || phoneInput.value === "+7") {
+      phoneInput.value = "";
+    }
+  });
+}
+
 function initSignupForm() {
   const form = document.getElementById("signupForm");
   if (!form) {
@@ -252,12 +340,20 @@ function initSignupForm() {
   }
 
   const fioInput = document.getElementById("fio");
-  const emailInput = document.getElementById("email");
   const phoneInput = document.getElementById("phone");
+  const emailInput = document.getElementById("email");
   const courseSelect = document.getElementById("course");
   const consentInput = document.getElementById("consent");
   const alertBox = document.getElementById("formAlert");
   const summaryBox = document.getElementById("signupSummary");
+
+  const errorEls = {
+    fio: document.getElementById("fioError"),
+    phone: document.getElementById("phoneError"),
+    email: document.getElementById("emailError"),
+    course: document.getElementById("courseError"),
+    consent: document.getElementById("consentError")
+  };
 
   const urlParams = new URLSearchParams(window.location.search);
   let saved = null;
@@ -290,6 +386,96 @@ function initSignupForm() {
     summaryBox.hidden = false;
   }
 
+  function setFieldState(fieldName, message) {
+    const group = form.querySelector(`[data-field="${fieldName}"]`);
+    const errEl = errorEls[fieldName];
+    const control = {
+      fio: fioInput,
+      phone: phoneInput,
+      email: emailInput,
+      course: courseSelect,
+      consent: consentInput
+    }[fieldName];
+
+    if (errEl) {
+      errEl.textContent = message || "";
+    }
+
+    if (group) {
+      group.classList.toggle("is-invalid", Boolean(message));
+      group.classList.toggle("is-valid", !message);
+    }
+
+    if (control && control.type !== "checkbox") {
+      control.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+  }
+
+  function validateField(fieldName) {
+    if (fieldName === "fio") {
+      const value = fioInput?.value.trim().replace(/\s+/g, " ") || "";
+      if (!value) {
+        setFieldState("fio", "Поле ФИО обязательно для заполнения.");
+        return false;
+      }
+      if (!RE_FIO.test(value)) {
+        setFieldState("fio", "ФИО должно содержать только буквы кириллицы и пробелы.");
+        return false;
+      }
+      setFieldState("fio", "");
+      return true;
+    }
+
+    if (fieldName === "phone") {
+      const value = phoneInput?.value.trim() || "";
+      if (!value) {
+        setFieldState("phone", "Поле телефона обязательно для заполнения.");
+        return false;
+      }
+      if (!RE_PHONE.test(value)) {
+        setFieldState("phone", "Введите номер в формате +7(XXX)-XXX-XX-XX.");
+        return false;
+      }
+      setFieldState("phone", "");
+      return true;
+    }
+
+    if (fieldName === "email") {
+      const value = emailInput?.value.trim() || "";
+      if (!value) {
+        setFieldState("email", "Поле Email обязательно для заполнения.");
+        return false;
+      }
+      if (!RE_EMAIL.test(value)) {
+        setFieldState("email", "Введите корректный Email (например, example@mail.ru).");
+        return false;
+      }
+      setFieldState("email", "");
+      return true;
+    }
+
+    if (fieldName === "course") {
+      const value = courseSelect?.value || "";
+      if (!value) {
+        setFieldState("course", "Выберите курс из списка — поле обязательно.");
+        return false;
+      }
+      setFieldState("course", "");
+      return true;
+    }
+
+    if (fieldName === "consent") {
+      if (!consentInput?.checked) {
+        setFieldState("consent", "Необходимо подтвердить согласие на обработку данных.");
+        return false;
+      }
+      setFieldState("consent", "");
+      return true;
+    }
+
+    return true;
+  }
+
   function showAlert(type, message) {
     if (!alertBox) return;
     alertBox.className = `signup-alert signup-alert--${type}`;
@@ -298,50 +484,49 @@ function initSignupForm() {
     alertBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+  ["fio", "email", "course"].forEach((name) => {
+    const el = { fio: fioInput, email: emailInput, course: courseSelect }[name];
+    el?.addEventListener("blur", () => validateField(name));
+    el?.addEventListener("input", () => {
+      if (form.querySelector(`[data-field="${name}"]`)?.classList.contains("is-invalid")) {
+        validateField(name);
+      }
+    });
+  });
+
+  phoneInput?.addEventListener("blur", () => validateField("phone"));
+  phoneInput?.addEventListener("input", () => {
+    if (form.querySelector('[data-field="phone"]')?.classList.contains("is-invalid")) {
+      validateField("phone");
+    }
+  });
+
+  courseSelect?.addEventListener("change", () => validateField("course"));
+  consentInput?.addEventListener("change", () => validateField("consent"));
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const fio = fioInput?.value.trim() || "";
-    const email = emailInput?.value.trim() || "";
-    const phone = phoneInput?.value.trim() || "";
-    const course = courseSelect?.value || "";
-    const hasConsent = Boolean(consentInput?.checked);
+    const fields = ["fio", "phone", "email", "course", "consent"];
+    const results = fields.map((name) => validateField(name));
+    const allValid = results.every(Boolean);
 
-    if (!fio || !email || !phone) {
-      showAlert("error", "Заполните обязательные поля: ФИО, Email и номер телефона.");
+    if (!allValid) {
+      showAlert("error", "Проверьте выделенные поля на форме — исправьте ошибки и повторите отправку.");
+      const firstInvalid = form.querySelector(".signup-group.is-invalid input, .signup-group.is-invalid select");
+      firstInvalid?.focus();
       return;
     }
 
-    if (fioInput && !fioInput.checkValidity()) {
-      showAlert("error", fioInput.title || "Введите корректное ФИО.");
-      fioInput.focus();
-      return;
-    }
-
-    if (emailInput && !emailInput.checkValidity()) {
-      showAlert("error", emailInput.title || "Введите корректный Email.");
-      emailInput.focus();
-      return;
-    }
-
-    if (phoneInput && !phoneInput.checkValidity()) {
-      showAlert("error", phoneInput.title || "Введите корректный номер телефона.");
-      phoneInput.focus();
-      return;
-    }
-
-    if (!hasConsent) {
-      showAlert(
-        "error",
-        "Ошибка записи, подтвердите согласие на обработку персональных данных."
-      );
-      return;
-    }
-
+    const cleanFio = fioInput.value.trim().replace(/\s+/g, " ");
+    const cleanEmail = emailInput.value.trim();
+    const cleanPhone = phoneInput.value.trim();
+    const chosenCourseValue = courseSelect.value;
     const extraInfo = total ? ` (стоимость по расчёту: ${total} ₽)` : "";
+
     showAlert(
       "success",
-      `Успешно, запись на курс «${course}»${extraInfo} подтверждена. Для уточнения любых вопросов обратитесь по контактному телефону.`
+      `Заявка оформлена: ${cleanFio}, курс «${chosenCourseValue}», телефон ${cleanPhone}, почта ${cleanEmail}${extraInfo}.`
     );
   });
 }
