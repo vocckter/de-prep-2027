@@ -344,6 +344,7 @@ function initSignupForm() {
   const emailInput = document.getElementById("email");
   const courseSelect = document.getElementById("course");
   const consentInput = document.getElementById("consent");
+  const submitBtn = form.querySelector('button[type="submit"]');
   const alertBox = document.getElementById("formAlert");
   const summaryBox = document.getElementById("signupSummary");
 
@@ -484,6 +485,32 @@ function initSignupForm() {
     alertBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+  async function sendToServer(payload) {
+    const res = await fetch("../server/save.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    let data = null;
+    try {
+      data = await res.json();
+    } catch (_) {
+      throw new Error("Сервер вернул некорректный ответ.");
+    }
+
+    if (!res.ok || !data?.ok) {
+      if (data?.errors && typeof data.errors === "object") {
+        Object.entries(data.errors).forEach(([field, msg]) => {
+          setFieldState(field, msg);
+        });
+      }
+      throw new Error(data?.message || "Ошибка сохранения заявки.");
+    }
+
+    return data;
+  }
+
   ["fio", "email", "course"].forEach((name) => {
     const el = { fio: fioInput, email: emailInput, course: courseSelect }[name];
     el?.addEventListener("blur", () => validateField(name));
@@ -504,7 +531,7 @@ function initSignupForm() {
   courseSelect?.addEventListener("change", () => validateField("course"));
   consentInput?.addEventListener("change", () => validateField("consent"));
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const fields = ["fio", "phone", "email", "course", "consent"];
@@ -522,11 +549,38 @@ function initSignupForm() {
     const cleanEmail = emailInput.value.trim();
     const cleanPhone = phoneInput.value.trim();
     const chosenCourseValue = courseSelect.value;
-    const extraInfo = total ? ` (стоимость по расчёту: ${total} ₽)` : "";
 
-    showAlert(
-      "success",
-      `Заявка оформлена: ${cleanFio}, курс «${chosenCourseValue}», телефон ${cleanPhone}, почта ${cleanEmail}${extraInfo}.`
-    );
+    if (submitBtn) {
+      submitBtn.disabled = true;
+    }
+
+    try {
+      const serverData = await sendToServer({
+        fio: cleanFio,
+        phone: cleanPhone,
+        email: cleanEmail,
+        course: chosenCourseValue,
+        consent: Boolean(consentInput.checked)
+      });
+
+      const extraInfo = total ? ` (стоимость по расчёту: ${total} ₽)` : "";
+      const idInfo = serverData?.id ? ` №${serverData.id}` : "";
+
+      showAlert(
+        "success",
+        `Заявка${idInfo} оформлена и сохранена: ${cleanFio}, курс «${chosenCourseValue}», телефон ${cleanPhone}, почта ${cleanEmail}${extraInfo}.`
+      );
+
+      form.reset();
+      form.querySelectorAll(".signup-group").forEach((grp) => {
+        grp.classList.remove("is-valid", "is-invalid");
+      });
+    } catch (err) {
+      showAlert("error", err?.message || "Не удалось отправить заявку на сервер.");
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+      }
+    }
   });
 }
